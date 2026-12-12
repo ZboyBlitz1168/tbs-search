@@ -1,7 +1,32 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<OpenSearchDescription xmlns="http://a9.com">
-  <ShortName>Google TBS</ShortName>
-  <Description>Google Search with tbs=1</Description>
-  <InputEncoding>UTF-8</InputEncoding>
-  <Url type="text/html" method="get" template="https://www.google.com/search?q={searchTerms}&amp;tbs=1"/>
-</OpenSearchDescription>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GoogleTBS</title>
+  <link
+    rel="search"
+    type="application/opensearchdescription+xml"
+    href="https://YOUR_USERNAME.github.io/tbs-search/opensearch.xml"
+    title="GoogleTBS"
+  >
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get("q");
+      if (q !== null && q.trim() !== "") {
+        const target = new URL("https://google.com");
+        target.searchParams.set("q", q);
+        target.searchParams.set("tbs", "1");
+        window.location.replace(target.toString());
+      }
+    })();
+  </script>
+</head>
+<body>
+  <form method="get" action="./">
+    <input type="search" name="q" placeholder="Search with tbs=1" required autofocus>
+    <button type="submit">Search</button>
+  </form>
+</body>
+</html>
