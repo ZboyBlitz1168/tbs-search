@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com">
+  <ShortName>Google TBS</ShortName>
+  <Description>Google Search with tbs=1</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Url type="text/html" method="get" template="https://www.google.com/search?q={searchTerms}&amp;tbs=1"/>
+</OpenSearchDescription>
